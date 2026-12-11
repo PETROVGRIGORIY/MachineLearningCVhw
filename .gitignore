@@ -1,0 +1,21 @@
+# Datasets
+/hw3/train/
+/hw3/test/
+
+# Virtual environments
+/venv/
+/venv-xpu/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter cache
+.ipynb_checkpoints/
+
+# Secrets
+.env
+kaggle.json
+
+# Temporary files
+*.tmp

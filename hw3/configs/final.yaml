@@ -1,0 +1,56 @@
+seed: 42
+
+model:
+  name: create_best_model
+  num_classes: 33
+  dropout: 0.3
+
+data:
+  root: .
+  train: train
+  test: test
+  sample_submission: sample_submission.csv
+  image_size: [256, 256]
+
+  augmentation:
+    enabled: true
+    crop_scale: [0.8, 1.0]
+    crop_ratio: [0.9, 1.1]
+    flip_probability: 0.5
+    affine_probability: 0.5
+    degrees: 15
+    translate: [0.1, 0.1]
+    affine_scale: [0.9, 1.1]
+    shear: 5
+    color_probability: 0.5
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.15
+    hue: 0.02
+    quality_probability: 0.2
+    blur_kernel_size: 3
+    noise_sigma: 0.03
+    sharpness_factor: 2.0
+    erasing_probability: 0.2
+    erasing_scale: [0.02, 0.1]
+
+training:
+  epochs: 60
+  batch_size: 32
+  optimizer: Adam
+  learning_rate: 0.001
+  loss: CrossEntropyLoss
+  device: auto
+  weights: models/final_256_60.pt
+
+validation:
+  split: [0.8, 0.2]
+  image_size: [128, 128]
+  batch_size: 64
+  device: cpu
+  weights: models/best_validation.pt
+  figures: reports/figures
+
+prediction:
+  device: cpu
+  output: submission.csv
